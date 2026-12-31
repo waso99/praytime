@@ -1,42 +1,135 @@
-# PrayTime & Pray Times! Dark (Firefox Extension)
+<div align="center">
 
-[![MIT License][license-image]][license] [![NPM version][npm-version-image]][npm-url]
+<img src="extension/icons/icon.svg" alt="Pray Times! Dark Logo" width="88" height="88" />
 
-A JavaScript library for calculating prayer times, accompanied by **Pray Times! Dark** — a modern dark-themed Mozilla Firefox extension (Manifest V3) featuring worldwide city search, live countdowns, Hijri/Gregorian dates, toolbar badge, desktop notifications, and customizable Adhan audio.
+# Pray Times! Dark — إضافة مواقيت الصلاة لفايرفوكس
 
-## Firefox Extension (`extension/`)
+[![MIT License](https://img.shields.io/badge/license-MIT-10b981.svg)](LICENSE)
+[![Firefox MV3](https://img.shields.io/badge/Firefox-Manifest%20V3-ff7139?logo=firefox-browser&logoColor=white)](extension/manifest.json)
+[![Dark Mode](https://img.shields.io/badge/UI-Dark%20Mode-0f172a)](#معاينة-الواجهة--screenshots)
 
-### Features
-- **Modern Dark UI:** Sleek popup showing daily prayer times, next prayer progress bar, live countdown, Hijri & Gregorian dates, and a full monthly timetable view.
-- **Flexible City Selection:**
-  - Built-in offline database of major Arab & world cities with auto-matched calculation methods.
-  - Instant online search across cities worldwide (Arabic & English).
-  - One-click GPS geolocation & manual coordinates entry.
-- **Notifications & Adhan Audio:**
-  - Toolbar badge countdown or next prayer time.
-  - Per-prayer notification toggles & optional pre-prayer reminders (5–30 min).
-  - Built-in spiritual chime (offline via Web Audio API) + custom MP3/OGG Adhan upload support.
-- **Full Calculation Control:** Umm al-Qura (Makkah), MWL, Egypt, ISNA, Karachi, Malaysia, Singapore, France, Russia, Tehran, Jafari, Asr juristic method (Standard / Hanafi), high-latitude adjustments, and manual minute tuning.
+إضافة متصفح **Mozilla Firefox** حديثة بواجهة داكنة (**Dark Mode**) لحساب وعرض مواقيت الصلاة اليومية والشهرية بدقة عالية حول العالم، مبنية على محرك الحساب الفلكي الشهير **[PrayTime.js](src/praytime.js)**.
 
-### Installation (Temporary / Developer Load in Firefox)
-1. Open Firefox and navigate to `about:debugging#/runtime/this-firefox`.
-2. Click **Load Temporary Add-on...**.
-3. Select `extension/manifest.json` (or `praytimes-dark-firefox.zip`).
+</div>
 
-## Core Library Resources
+---
 
-- [PrayTimes.org](https://praytimes.org)
-- [User Manual](https://praytimes.org/manual)
-- [Documentation](https://praytimes.org/docs/)
-- [Changelog](https://praytimes.org/docs/changelog)
+## معاينة الواجهة | Screenshots
 
-## License
+<p align="center">
+  <img src="docs/popup-preview.svg" alt="Pray Times! Dark Popup & City Selector Preview" width="100%" />
+</p>
 
-PrayTime is distributable under the terms of the [MIT license](LICENSE).
+---
 
+## المميزات الرئيسية | Key Features
 
-[license-image]: https://img.shields.io/badge/license-MIT-blue.svg
-[license]: LICENSE
+- 🌙 **واجهة داكنة عصرية (Dark UI):** تصميم مريح للعين يعرض الصلاة القادمة، عدّاداً تنازلياً حياً بالثواني، شريط تقدم الوقت، التاريخ الهجري والميلادي، مع إمكانية استعراض **الجدول الشهري الكامل**.
+- 📍 **تحديد المدينة بـ 4 طرق مرنة:**
+  1. **قاعدة بيانات مدمجة (تعمل بدون إنترنت):** تضم أشهر المدن العربية والعالمية مع ضبط طريقة الحساب تلقائياً.
+  2. **بحث فوري عبر الإنترنت:** ابحث عن أي مدينة أو قرية في العالم بالعربية أو الإنجليزية.
+  3. **تحديد الموقع التلقائي (GPS):** زر `موقعي` يحدد إحداثياتك واسم مدينتك بنقرة واحدة.
+  4. **إدخال الإحداثيات يدوياً:** دعم إدخال خط العرض `Latitude` وخط الطول `Longitude` والمنطقة الزمنية.
+- 🔔 **التنبيهات وصوت الأذان:**
+  - شارة حيّة (`Badge`) على أيقونة الإضافة في شريط المتصفح تعرض الوقت المتبقي للصلاة القادمة.
+  - إشعارات سطح المكتب مع إمكانية تفعيل/كتم كل صلاة على حدة، بالإضافة إلى **تذكير مبكر** (قبل 5 إلى 30 دقيقة).
+  - نغمة تنبيه روحانية مدمجة تعمل دون إنترنت، مع إمكانية **رفع ملف صوت أذان مخصص (`MP3` / `OGG`)** من الإعدادات.
+- 🕌 **دعم كامل لطرق الحساب والمذاهب:** أم القرى (مكة المكرمة)، رابطة العالم الإسلامي، الهيئة المصرية، ISNA، كراتشي، ماليزيا، سنغافورة، فرنسا، روسيا، طهران، الجعفري — مع اختيار مذهب العصر (الجمهور / الحنفي) وضبط الدقائق يدوياً.
+- 🌐 **ثنائية اللغة:** واجهة كاملة باللغتين **العربية (RTL)** و**الإنجليزية (LTR)** ونظامي **12 ساعة / 24 ساعة**.
 
-[npm-url]: https://npmjs.org/package/praytime
-[npm-version-image]: https://badge.fury.io/js/praytime.svg
+---
+
+## طريقة التثبيت في فايرفوكس | Installation Guide
+
+<p align="center">
+  <img src="docs/firefox-install-steps.svg" alt="خطوات تثبيت الإضافة في فايرفوكس" width="100%" />
+</p>
+
+### الطريقة الأولى: التثبيت السريع للتجربة والاستخدام المطور (في أي نسخة Firefox)
+
+1. **تحميل المشروع:**
+   - قم بتحميل المستودع عبر زر **`Code ▾` -> `Download ZIP`** وفك الضغط عنه (أو استنسخه عبر `git clone https://github.com/waso99/praytime.git`).
+2. **فتح صفحة إدارة الإضافات المخصصة في فايرفوكس:**
+   - افتح متصفح **Firefox** والصق العنوان التالي في شريط العنوان ثم اضغط `Enter`:
+     ```text
+     about:debugging#/runtime/this-firefox
+     ```
+3. **تحميل الإضافة:**
+   - اضغط على زر **`Load Temporary Add-on...`** (تحميل إضافة مؤقتة).
+   - اختر الملف **`extension/manifest.json`** (أو اختر الحزمة الجاهزة **`praytimes-dark-firefox.zip`** مباشرةً دون فك ضغطها).
+4. **تثبيت الأيقونة في الشريط العلوي:**
+   - اضغط على أيقونة الإضافات 🧩 في شريط أدوات فايرفوكس، ثم اضغط بزر الفأرة الأيمن على **Pray Times! Dark** واختر **Pin to Toolbar** (تثبيت في شريط الأدوات).
+
+> **ملاحظة:** الإضافات المحمّلة عبر `about:debugging` في نسخة Firefox القياسية هي مؤقتة وتنتهي عند إغلاق المتصفح بالكامل. لتثبيت الإضافة بشكل **دائم** لا يُحذف بعد إغلاق المتصفح، اتبع الطريقة الثانية أدناه.
+
+---
+
+### الطريقة الثانية: التثبيت الدائم (Permanent Installation)
+
+لتثبيت الإضافة بشكل دائم في فايرفوكس، لديك خياران رسميان من Mozilla:
+
+#### الخيار (أ): التوقيع المجاني عبر حساب Mozilla (يعمل على Firefox العادي)
+1. سجّل دخولك في [مركز مطوري إضافات موزيلا (AMO)](https://addons.mozilla.org/developers/).
+2. اضغط **Submit a New Add-on** ثم اختر **On your own** (توزيع شخصي خاص بك — لا يتطلب نشرها للعامة وتوقّع خلال ثوانٍ تلقائياً).
+3. ارفع ملف [`praytimes-dark-firefox.zip`](praytimes-dark-firefox.zip) لتحصل على ملف موقّع بصيغة `.xpi`.
+4. اسحب ملف `.xpi` الموقّع وأفلته داخل نافذة فايرفوكس ليتم تثبيته بشكل دائم.
+
+#### الخيار (ب): استخدام Firefox Developer Edition أو Firefox ESR / Nightly
+1. افتح `about:config` في شريط عنوان المتصفح واضغط **Accept the Risk and Continue**.
+2. ابحث عن الخيار `xpinstall.signatures.required` وحوّله إلى **`false`**.
+3. افتح `about:addons`، اضغط على أيقونة الترس ⚙️ أعلى الصفحة واختر **Install Add-on From File...** ثم اختر ملف [`praytimes-dark-firefox.zip`](praytimes-dark-firefox.zip).
+
+---
+
+## الاستخدام السريع بعد التثبيت | Quick Setup
+
+1. **اختيار مدينتك:** اضغط على أيقونة الهلال في شريط فايرفوكس، ثم انقر على **اسم المدينة** أعلى النافذة للبحث عن مدينتك أو الضغط على **`موقعي`** للتحديد التلقائي.
+2. **تخصيص الحساب والأذان:** اضغط على أيقونة الترس ⚙️ في أعلى النافذة لفتح صفحة الإعدادات الكاملة (تغيير طريقة الحساب، رفع ملف صوت أذان خاص بك، التذكير المبكر، أو تغيير اللغة).
+
+---
+
+## هيكل المشروع | Project Structure
+
+```text
+praytime/
+├── extension/                 # ملفات إضافة فايرفوكس (Manifest V3)
+│   ├── manifest.json          # إعدادات وصلاحيات الإضافة
+│   ├── icons/icon.svg         # أيقونة الإضافة (الهلال والنجمة)
+│   ├── lib/
+│   │   ├── praytime.js        # محرك الحساب الفلكي لمواقيت الصلاة
+│   │   ├── cities.js          # قاعدة بيانات المدن المدمجة + البحث العالمي
+│   │   └── shared.js          # إدارة الإعدادات وحساب الصلاة القادمة والعداد
+│   ├── background/
+│   │   └── background.js      # جدولة التنبيهات، تحديث الشارة، وتشغيل الصوت
+│   ├── popup/
+│   │   ├── popup.html         # واجهة النافذة المنبثقة الداكنة
+│   │   ├── popup.css          # تنسيقات الوضع الداكن (Dark Theme)
+│   │   └── popup.js           # منطق العرض والبحث عن المدن والجدول الشهري
+│   └── options/
+│       ├── options.html       # صفحة الإعدادات الكاملة
+│       ├── options.css        # تنسيقات صفحة الإعدادات الداكنة
+│       └── options.js         # التحكم في الحساب والأذان المخصص والمنطقة الزمنية
+├── praytimes-dark-firefox.zip # حزمة الإضافة المضغوطة الجاهزة للتثبيت
+├── src/praytime.js            # المكتبة البرمجية الأساسية (PrayTime v3.2)
+├── examples/                  # أمثلة HTML لاستخدام المكتبة مباشرة
+└── tests/                     # اختبارات الوحدة للمكتبة الأساسية
+```
+
+---
+
+## استخدام المكتبة البرمجية مباشرة | Core JS Library Usage
+
+يمكنك أيضاً استخدام مكتبة [`src/praytime.js`](src/praytime.js) منفردة في أي مشروع JavaScript أو Node.js:
+
+```javascript
+const praytime = new PrayTime('Makkah');
+const times = praytime.location([21.4225, 39.8262]).timezone('Asia/Riyadh').getTimes();
+console.log(times);
+```
+
+- [الموقع الرسمي للمكتبة — PrayTimes.org](https://praytimes.org)
+- [دليل الاستخدام والتوثيق — Documentation](https://praytimes.org/docs/)
+
+## الرخصة | License
+
+هذا المشروع مرخّص تحت رخصة [MIT License](LICENSE).
