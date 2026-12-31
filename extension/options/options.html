@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إعدادات Pray Times! Dark</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div class="brand">
+        <img src="../icons/icon.svg" alt="Pray Times" class="brand-logo">
+        <div>
+          <h1>Pray Times! <span class="badge-dark">Dark</span></h1>
+          <p class="subtitle">إعدادات المدينة، الحساب الفلكي، التنبيهات، وصوت الأذان</p>
+        </div>
+      </div>
+      <div id="save-toast" class="save-toast hidden">تم حفظ التغييرات تلقائياً ✓</div>
+    </header>
+
+    <!-- 1. Location & City Card -->
+    <section class="card">
+      <h2>📍 المدينة والموقع الجغرافي</h2>
+      <p class="card-desc">ابحث عن مدينتك من القائمة المدمجة أو عبر الإنترنت (جميع مدن العالم)، أو حدّد موقعك تلقائياً.</p>
+
+      <div class="city-search-bar">
+        <input type="text" id="opt-city-search" placeholder="ابحث عن مدينة (مثال: الرياض، القاهرة، إسطنبول، London)..." autocomplete="off">
+        <button id="opt-btn-gps" class="btn btn-accent" type="button">تحديد موقعي تلقائياً</button>
+      </div>
+
+      <div id="opt-search-status" class="status-note hidden"></div>
+      <ul id="opt-city-results" class="city-dropdown hidden"></ul>
+
+      <div class="grid-2 mt-12">
+        <div class="field">
+          <label for="opt-city-name">اسم المدينة المعروض</label>
+          <input type="text" id="opt-city-name">
+        </div>
+        <div class="field">
+          <label for="opt-country-name">الدولة / المنطقة</label>
+          <input type="text" id="opt-country-name">
+        </div>
+        <div class="field">
+          <label for="opt-lat">خط العرض (Latitude)</label>
+          <input type="number" step="0.0001" id="opt-lat">
+        </div>
+        <div class="field">
+          <label for="opt-lng">خط الطول (Longitude)</label>
+          <input type="number" step="0.0001" id="opt-lng">
+        </div>
+      </div>
+
+      <div class="field mt-12">
+        <label for="opt-timezone">المنطقة الزمنية (Time Zone)</label>
+        <select id="opt-timezone"></select>
+      </div>
+    </section>
+
+    <!-- 2. Calculation Method Card -->
+    <section class="card">
+      <h2>🕌 طريقة الحساب والمذهب الفقهي</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="opt-method">هيئة / طريقة الحساب</label>
+          <select id="opt-method"></select>
+        </div>
+        <div class="field">
+          <label for="opt-asr">حساب وقت العصر</label>
+          <select id="opt-asr">
+            <option value="Standard">جمهور الفقهاء (الشافعي، المالكي، الحنبلي)</option>
+            <option value="Hanafi">المذهب الحنفي</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="opt-highlats">المناطق ذات خطوط العرض العليا</label>
+          <select id="opt-highlats">
+            <option value="NightMiddle">منتصف الليل (Night Middle)</option>
+            <option value="OneSeventh">سُبع الليل (One-Seventh)</option>
+            <option value="AngleBased">تناسبي بالزاوية (Angle-Based)</option>
+            <option value="None">بدون تعديل</option>
+          </select>
+        </div>
+      </div>
+
+      <details class="tune-section">
+        <summary>ضبط يدوي للدقائق (إضافة أو إنقاص دقائق لكل وقت)</summary>
+        <div class="tune-grid">
+          <div class="field"><label for="tune-fajr">الفجر</label><input type="number" id="tune-fajr" min="-60" max="60"></div>
+          <div class="field"><label for="tune-sunrise">الشروق</label><input type="number" id="tune-sunrise" min="-60" max="60"></div>
+          <div class="field"><label for="tune-dhuhr">الظهر</label><input type="number" id="tune-dhuhr" min="-60" max="60"></div>
+          <div class="field"><label for="tune-asr">العصر</label><input type="number" id="tune-asr" min="-60" max="60"></div>
+          <div class="field"><label for="tune-maghrib">المغرب</label><input type="number" id="tune-maghrib" min="-60" max="60"></div>
+          <div class="field"><label for="tune-isha">العشاء</label><input type="number" id="tune-isha" min="-60" max="60"></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 3. Notifications & Adhan Audio -->
+    <section class="card">
+      <h2>🔔 التنبيهات وصوت الأذان</h2>
+
+      <div class="switches-list">
+        <label class="switch-row">
+          <span>إظهار إشعار سطح المكتب عند دخول وقت الصلاة</span>
+          <input type="checkbox" id="opt-notifications">
+        </label>
+        <label class="switch-row">
+          <span>تشغيل تنبيه صوتي / أذان عند دخول وقت الصلاة</span>
+          <input type="checkbox" id="opt-adhan-sound">
+        </label>
+      </div>
+
+      <div class="grid-2 mt-12">
+        <div class="field">
+          <label for="opt-prereminder">تذكير مبكر قبل الصلاة</label>
+          <select id="opt-prereminder">
+            <option value="0">بدون تذكير مبكر</option>
+            <option value="5">قبل 5 دقائق</option>
+            <option value="10">قبل 10 دقائق</option>
+            <option value="15">قبل 15 دقيقة</option>
+            <option value="20">قبل 20 دقيقة</option>
+            <option value="30">قبل 30 دقيقة</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="opt-volume">مستوى الصوت (<span id="vol-label">75%</span>)</label>
+          <input type="range" id="opt-volume" min="5" max="100" value="75">
+        </div>
+      </div>
+
+      <div class="custom-audio-box mt-12">
+        <div>
+          <strong>ملف صوت الأذان:</strong>
+          <span id="audio-file-status" class="muted-text">النغمة الروحانية المدمجة (افتراضي)</span>
+        </div>
+        <div class="audio-buttons">
+          <label class="btn btn-secondary file-btn">
+            اختيار ملف صوتي (MP3/OGG)
+            <input type="file" id="opt-adhan-file" accept="audio/*" hidden>
+          </label>
+          <button type="button" id="opt-reset-audio" class="btn btn-secondary hidden">استعادة الافتراضي</button>
+          <button type="button" id="opt-test-audio" class="btn btn-accent">▶ تجربة الصوت</button>
+          <button type="button" id="opt-stop-audio" class="btn btn-secondary">■ إيقاف</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Display & Badge Preferences -->
+    <section class="card">
+      <h2>🎨 العرض وشريط المتصفح</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="opt-language">لغة الواجهة (Language)</label>
+          <select id="opt-language">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="opt-timeformat">نظام الوقت</label>
+          <select id="opt-timeformat">
+            <option value="12h">12 ساعة (ص / م)</option>
+            <option value="24h">24 ساعة</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="opt-badge">شارة أيقونة الإضافة (Badge)</label>
+          <select id="opt-badge">
+            <option value="countdown">الوقت المتبقي للصلاة القادمة</option>
+            <option value="nextTime">موعد الصلاة القادمة</option>
+            <option value="off">إخفاء الشارة</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="switches-list mt-12">
+        <label class="switch-row">
+          <span>عرض وقت الشروق في القائمة اليومية</span>
+          <input type="checkbox" id="opt-show-sunrise">
+        </label>
+        <label class="switch-row">
+          <span>عرض وقت منتصف الليل الشرعي</span>
+          <input type="checkbox" id="opt-show-midnight">
+        </label>
+      </div>
+    </section>
+  </div>
+
+  <script src="../lib/praytime.js"></script>
+  <script src="../lib/cities.js"></script>
+  <script src="../lib/shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

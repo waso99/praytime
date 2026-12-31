@@ -1,0 +1,636 @@
+:root {
+  color-scheme: dark;
+  --bg-main: #0b1120;
+  --bg-surface: #131c31;
+  --bg-surface-hover: #1b2742;
+  --bg-elevated: #1e293b;
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-accent: rgba(16, 185, 129, 0.45);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent: #10b981;
+  --accent-bright: #34d399;
+  --accent-glow: rgba(16, 185, 129, 0.16);
+  --gold: #fbbf24;
+  --danger: #f87171;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 370px;
+  min-height: 500px;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.45;
+  overflow-x: hidden;
+  user-select: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.app {
+  position: relative;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+/* Header */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.city-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 6px 11px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  max-width: 250px;
+  text-align: inherit;
+}
+
+.city-pill:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--border-accent);
+}
+
+.icon-pin {
+  width: 17px;
+  height: 17px;
+  color: var(--accent-bright);
+  flex-shrink: 0;
+}
+
+.icon-chevron {
+  width: 14px;
+  height: 14px;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.city-text {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#city-name {
+  font-weight: 700;
+  font-size: 13.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.country-sub {
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-size: 14px;
+}
+
+.icon-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.icon-btn:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+  border-color: rgba(148, 163, 184, 0.32);
+}
+
+/* Hero Card */
+.hero-card {
+  background: radial-gradient(120% 130% at 100% 0%, rgba(16, 185, 129, 0.22) 0%, rgba(19, 28, 49, 0.96) 62%),
+              var(--bg-surface);
+  border: 1px solid var(--border-accent);
+  border-radius: 16px;
+  padding: 14px 15px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 11px;
+}
+
+.hero-caption {
+  font-size: 11.5px;
+  color: var(--accent-bright);
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.hero-prayer {
+  font-size: 24px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-top: 1px;
+}
+
+.hero-countdown-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+html[dir="rtl"] .hero-countdown-box {
+  align-items: flex-end;
+}
+
+.hero-countdown {
+  font-family: "Cascadia Mono", "Consolas", "SF Mono", monospace;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gold);
+  direction: ltr;
+  letter-spacing: 0.5px;
+}
+
+.hero-time {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 5px;
+  background: rgba(148, 163, 184, 0.16);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+  border-radius: 99px;
+  transition: width 0.5s ease;
+}
+
+.dates-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  gap: 6px;
+}
+
+.hijri-date {
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+.dot-sep {
+  color: var(--text-muted);
+}
+
+/* Day Nav */
+.day-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 4px 8px;
+}
+
+.nav-arrow {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  transition: all 0.15s;
+}
+
+.nav-arrow:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+}
+
+.day-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.today-chip {
+  background: var(--accent-glow);
+  color: var(--accent-bright);
+  border: 1px solid var(--border-accent);
+  border-radius: 6px;
+  font-size: 11px;
+  padding: 2px 7px;
+  cursor: pointer;
+}
+
+/* Prayers List */
+.prayers-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.prayer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 13px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 11px;
+  transition: all 0.18s ease;
+}
+
+.prayer-row:hover {
+  background: var(--bg-surface-hover);
+}
+
+.prayer-row.is-next {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.16), rgba(19, 28, 49, 0.92));
+  border-color: var(--accent);
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.14);
+}
+
+.prayer-row.is-passed {
+  opacity: 0.62;
+}
+
+.prayer-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.prayer-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.prayer-row.is-next .prayer-dot {
+  background: var(--accent-bright);
+  box-shadow: 0 0 8px var(--accent-bright);
+}
+
+.prayer-name {
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+.next-tag {
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: rgba(16, 185, 129, 0.2);
+  color: var(--accent-bright);
+  font-weight: 600;
+}
+
+.prayer-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.prayer-time {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.prayer-row.is-next .prayer-time {
+  color: var(--accent-bright);
+}
+
+.bell-toggle {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 5px;
+  transition: color 0.15s;
+}
+
+.bell-toggle.active {
+  color: var(--accent-bright);
+}
+
+.bell-toggle:hover {
+  color: var(--text-primary);
+}
+
+.bell-toggle svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Footer */
+.footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 2px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.method-badge {
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid var(--border-subtle);
+  padding: 2px 8px;
+  border-radius: 6px;
+  max-width: 225px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--accent-bright);
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+/* Full Overlay Drawers (City Picker & Monthly Timetable) */
+.drawer {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-main);
+  z-index: 20;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawer-header h2 {
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.search-box {
+  display: flex;
+  gap: 6px;
+}
+
+#city-search-input {
+  flex: 1;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 8px 11px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+#city-search-input:focus {
+  border-color: var(--accent);
+}
+
+.gps-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--accent-glow);
+  border: 1px solid var(--border-accent);
+  color: var(--accent-bright);
+  padding: 0 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.gps-btn:hover {
+  background: rgba(16, 185, 129, 0.28);
+}
+
+.gps-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.city-status {
+  font-size: 12px;
+  color: var(--gold);
+  padding: 4px 8px;
+  background: rgba(251, 191, 36, 0.1);
+  border-radius: 8px;
+}
+
+.city-results {
+  list-style: none;
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 310px;
+  padding-inline-end: 2px;
+}
+
+.city-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 11px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.city-item:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--border-accent);
+}
+
+.city-item-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.city-item-name {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.city-item-country {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.city-item-coords {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  direction: ltr;
+}
+
+/* Manual Coordinates Form */
+.manual-coords-details {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 8px;
+}
+
+.manual-form {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.manual-form input {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 6px 9px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12.5px;
+}
+
+.coords-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: #042f2e;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12.5px;
+}
+
+.primary-btn:hover {
+  background: var(--accent-bright);
+}
+
+/* Monthly Table */
+.monthly-table-wrap {
+  flex: 1;
+  overflow-y: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-surface);
+}
+
+.monthly-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  text-align: center;
+}
+
+.monthly-table th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-elevated);
+  color: var(--accent-bright);
+  padding: 6px 3px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.monthly-table td {
+  padding: 5px 2px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+  color: var(--text-primary);
+}
+
+.monthly-table tr.today-highlight {
+  background: rgba(16, 185, 129, 0.18);
+  font-weight: 700;
+}
+
+/* Custom Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 99px;
+}

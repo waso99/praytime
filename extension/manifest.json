@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Pray Times! Dark",
+  "version": "1.0.0",
+  "description": "مواقيت الصلاة اليومية بواجهة داكنة عصرية، مع تحديد المدينة حول العالم، العد التنازلي، والتنبيهات الصوتية.",
+  "author": "PrayTime Dark Edition",
+  "icons": {
+    "16": "icons/icon.svg",
+    "32": "icons/icon.svg",
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg",
+    "128": "icons/icon.svg"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon.svg",
+      "32": "icons/icon.svg",
+      "48": "icons/icon.svg"
+    },
+    "default_title": "Pray Times!",
+    "default_popup": "popup/popup.html"
+  },
+  "background": {
+    "scripts": [
+      "lib/praytime.js",
+      "lib/cities.js",
+      "lib/shared.js",
+      "background/background.js"
+    ]
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "geolocation"
+  ],
+  "host_permissions": [
+    "https://geocoding-api.open-meteo.com/*",
+    "https://nominatim.openstreetmap.org/*"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "praytimes-dark@praytimes.local",
+      "strict_min_version": "109.0"
+    }
+  }
+}
